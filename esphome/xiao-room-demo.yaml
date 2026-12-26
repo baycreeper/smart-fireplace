@@ -1,0 +1,55 @@
+# 3.3 V DHT22 DATA to D2 (GPIO2), with pull-up to 3.3 V.
+esphome:
+  name: xiao-room-demo
+  friendly_name: XIAO Room
+
+api:
+  encryption:
+    key: !secret room_api
+
+esp32:
+  board: seeed_xiao_esp32c6
+  framework:
+    type: esp-idf
+
+logger:
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  power_save_mode: none
+
+ota:
+  - platform: esphome
+    encryption:
+
+# Select and enable the XIAO's on-board ceramic antenna before Wi-Fi starts.
+switch:
+  - platform: gpio
+    id: antenna_select
+    internal: true
+    pin: GPIO14
+    restore_mode: ALWAYS_OFF
+  - platform: gpio
+    id: antenna_power
+    internal: true
+    pin:
+      number: GPIO3
+      inverted: true
+    restore_mode: ALWAYS_ON
+
+sensor:
+  - platform: dht
+    model: DHT22
+    pin: GPIO2
+    update_interval: 10s
+    temperature:
+      name: "Temperature"
+      accuracy_decimals: 1
+      filters:
+        - timeout: 35s
+    humidity:
+      name: "Humidity"
+      accuracy_decimals: 1
+      filters:
+        - timeout: 35s

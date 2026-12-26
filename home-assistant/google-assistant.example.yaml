@@ -1,0 +1,17 @@
+# Optional configuration.yaml fragment. Supply your own private Home Assistant secret
+# and service account. Leave the switch, reset button and timeout sensor unexposed.
+google_assistant:
+  project_id: !secret google_assistant_project_id
+  service_account: !include SERVICE_ACCOUNT.json
+  report_state: true
+  expose_by_default: false
+  entity_config:
+    climate.fireplace_demo:
+      expose: true
+      name: Fireplace Demo
+    sensor.xiao_room_temperature:
+      expose: true
+      name: Living Room Temperature
+    sensor.xiao_room_humidity:
+      expose: true
+      name: Living Room Humidity

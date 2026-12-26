@@ -1,0 +1,13 @@
+# Optional Fahrenheit configuration.yaml example for a NEW setup only.
+# Use either this or the UI helper. Map the actual climate entity in the other examples.
+climate:
+  - platform: generic_thermostat
+    name: Fireplace Demo
+    unique_id: xiao_fireplace_demo
+    heater: switch.xiao_demo_test_led
+    target_sensor: sensor.xiao_room_temperature
+    ac_mode: false
+    initial_hvac_mode: "off"
+    cold_tolerance: 1.0
+    hot_tolerance: 1.0
+    precision: 1.0

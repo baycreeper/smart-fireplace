@@ -1,0 +1,46 @@
+# Example for automations.yaml. Replace all five entity IDs to match your instance.
+# Based on the project's Home Assistant watchdog, including its automatic re-arm.
+- id: xiao_fireplace_demo_watchdog
+  alias: Fireplace Demo Watchdog
+  description: Stop a heat request for an invalid reading, high room temperature or lockout.
+  triggers:
+    - trigger: state
+      entity_id:
+        - sensor.xiao_room_temperature
+        - binary_sensor.xiao_demo_demo_timeout
+        - climate.fireplace_demo
+    - trigger: time_pattern
+      seconds: "/15"
+    - trigger: homeassistant
+      event: start
+  conditions:
+    - condition: state
+      entity_id: climate.fireplace_demo
+      state: "heat"
+    - condition: template
+      value_template: >-
+        {% set t = states('sensor.xiao_room_temperature') %}
+        {% set u = state_attr('sensor.xiao_room_temperature', 'unit_of_measurement') %}
+        {{ not is_number(t)
+           or u not in ['°F', '°C']
+           or (u == '°F' and t | float(0) >= 90)
+           or (u == '°C' and t | float(0) >= (90 - 32) * 5 / 9)
+           or not is_state('binary_sensor.xiao_demo_demo_timeout', 'off') }}
+  actions:
+    - action: climate.turn_off
+      target:
+        entity_id: climate.fireplace_demo
+    - wait_template: >-
+        {{ is_state('climate.fireplace_demo', 'off')
+           and is_state('switch.xiao_demo_test_led', 'off') }}
+      timeout: "00:00:10"
+      continue_on_timeout: false
+    - if:
+        - condition: state
+          entity_id: binary_sensor.xiao_demo_demo_timeout
+          state: "on"
+      then:
+        - action: button.press
+          target:
+            entity_id: button.xiao_demo_reset_demo_timeout
+  mode: single

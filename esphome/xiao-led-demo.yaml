@@ -1,0 +1,119 @@
+esphome:
+  name: xiao-led-demo
+  friendly_name: XIAO Demo
+
+esp32:
+  board: seeed_xiao_esp32c6
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: !secret led_api
+  on_client_disconnected:
+    - if:
+        condition:
+          not:
+            api.connected:
+              state_subscription_only: true
+        then:
+          - switch.turn_off: demo_led_gpio
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  power_save_mode: none
+  on_disconnect:
+    - switch.turn_off: demo_led_gpio
+
+ota:
+  - platform: esphome
+    encryption:
+    on_begin:
+      - switch.turn_off: demo_led_gpio
+
+switch:
+  - platform: gpio
+    id: antenna_select
+    internal: true
+    pin: GPIO14
+    restore_mode: ALWAYS_OFF
+
+  - platform: gpio
+    id: antenna_power
+    internal: true
+    pin:
+      number: GPIO3
+      inverted: true
+    restore_mode: ALWAYS_ON
+
+  - platform: gpio
+    id: onboard_status_led
+    internal: true
+    pin:
+      number: GPIO15
+      inverted: true
+      ignore_strapping_warning: true
+    restore_mode: ALWAYS_OFF
+
+  - platform: gpio
+    id: demo_led_gpio
+    internal: true
+    pin:
+      number: GPIO1
+      inverted: false
+    restore_mode: ALWAYS_OFF
+    on_turn_on:
+      - switch.turn_on: onboard_status_led
+      - script.execute: demo_continuous_timer
+    on_turn_off:
+      - switch.turn_off: onboard_status_led
+      - script.stop: demo_continuous_timer
+
+  - platform: template
+    id: demo_led
+    name: "Test LED"
+    icon: mdi:led-on
+    lambda: return id(demo_led_gpio).state;
+    turn_on_action:
+      - if:
+          condition:
+            and:
+              - lambda: return !id(demo_timed_out);
+              - api.connected:
+                  state_subscription_only: true
+          then:
+            - switch.turn_on: demo_led_gpio
+    turn_off_action:
+      - switch.turn_off: demo_led_gpio
+
+globals:
+  - id: demo_timed_out
+    type: bool
+    restore_value: yes
+    initial_value: 'false'
+
+script:
+  - id: demo_continuous_timer
+    mode: single
+    then:
+      - delay: 90min
+      - lambda: id(demo_timed_out) = true;
+      - switch.turn_off: demo_led_gpio
+
+binary_sensor:
+  - platform: template
+    name: "Demo Timeout"
+    lambda: return id(demo_timed_out);
+
+button:
+  - platform: template
+    name: "Reset Demo Timeout"
+    on_press:
+      - if:
+          condition:
+            switch.is_off: demo_led_gpio
+          then:
+            - lambda: id(demo_timed_out) = false;

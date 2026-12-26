@@ -1,0 +1,21 @@
+# Fresh Linux bench deployment. Copy this file to compose.yaml.
+# Home Assistant uses the host's LAN. Device Builder listens only on loopback.
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Etc/UTC}
+    volumes:
+      - ./homeassistant:/config
+  esphome:
+    image: ghcr.io/esphome/esphome:2026.12.2
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6052:6052"
+    volumes:
+      - ./esphome:/config
+      - builder-cache:/cache
+volumes:
+  builder-cache:

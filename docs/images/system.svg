@@ -1,0 +1,56 @@
+<svg viewBox="0 0 1200 352" width="1200" height="352" xmlns="http://www.w3.org/2000/svg">
+<title>XIAO Fireplace system diagram</title>
+<desc>The wall sensor reports temperature and humidity to Home Assistant. A generic thermostat sends heat requests to the relay board. The relay board enforces its own 90 minute continuous runtime limit. No appliance is shown.</desc>
+<defs>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.05" fill="#adcce1" opacity=".12"/></pattern>
+  <rect id="slat" width="66" height="5" rx="2.5" fill="#13394b"/>
+  <g id="screw"><circle r="7" fill="#345858"/><path d="M-3 3L3 -3" fill="none" stroke="#f5f2da" stroke-width="2.4" stroke-linecap="round"/></g>
+  <rect id="pad" width="11" height="7" rx="2" fill="#efc782"/>
+  <g id="edge"><use href="#pad"/><use href="#pad" x="19"/><use href="#pad" x="38"/><use href="#pad" x="57"/><use href="#pad" x="76"/><use href="#pad" x="95"/><use href="#pad" x="114"/></g>
+  <g id="arrow"><path d="M0 0H134m-10 -10 11 10-11 10" fill="none" stroke="#76d6c3" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+</defs>
+<rect width="1200" height="352" rx="22" fill="#102533"/>
+<rect width="1200" height="352" rx="22" fill="url(#grid)"/>
+<g font-family="DejaVu Sans, sans-serif" text-anchor="middle">
+  <g font-size="15.5" letter-spacing="2.8" font-weight="700" fill="#7fe4d0">
+    <text x="182" y="44">01  /  ROOM</text><text x="600" y="44">02  /  CONTROL</text><text x="1018" y="44" fill="#ffb277">03  /  OUTPUT</text>
+  </g>
+  <g transform="translate(139,80)">
+    <rect x="-6" y="-7" width="98" height="123" rx="11" fill="#3b8885"/>
+    <circle cx="43" cy="5" r="6" fill="#102533" stroke="#beddd9" stroke-width="3"/>
+    <rect y="16" width="86" height="86" rx="7" fill="#e4f3ef"/>
+    <g transform="translate(10,26)">
+      <use href="#slat"/><use href="#slat" y="10"/><use href="#slat" y="20"/><use href="#slat" y="30"/><use href="#slat" y="40"/><use href="#slat" y="50"/><use href="#slat" y="60"/>
+    </g>
+    <path d="M25 109v20m18-20v20m18-20v20" stroke="#efc782" stroke-width="7"/>
+  </g>
+  <g transform="translate(600 142)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-71 0 0-67 71 0V58H-71Z" fill="#154b59" stroke="#69d2c7" stroke-width="4"/>
+    <circle cy="9" r="37" stroke="#2f6971" stroke-width="8"/>
+    <path d="M-27 34 A37 37 0 1 1 33 -8" stroke="#83e7d3" stroke-width="8"/>
+    <path d="M0 9 19 -4" stroke="#ffb277" stroke-width="6"/><circle cy="9" r="6" fill="#ffb277"/>
+  </g>
+  <g transform="translate(903,94)">
+    <rect width="230" height="94" rx="9" fill="#3a5665" stroke="#7394a3" stroke-width="2"/>
+    <use href="#edge" x="52" y="3"/><use href="#edge" x="52" y="84"/>
+    <rect x="8" y="11" width="34" height="72" rx="4" fill="#85c393"/>
+    <rect x="188" y="11" width="34" height="72" rx="4" fill="#85c393"/>
+    <g><use href="#screw" x="25" y="24"/><use href="#screw" x="25" y="47"/><use href="#screw" x="25" y="70"/>
+    <use href="#screw" x="205" y="24"/><use href="#screw" x="205" y="47"/><use href="#screw" x="205" y="70"/></g>
+    <rect x="91" y="13" width="89" height="68" rx="4" fill="#287cb6" stroke="#88b8dc" stroke-width="2"/>
+    <text x="135" y="53" fill="white" font-weight="bold" font-size="17">RELAY</text>
+    <circle cx="65" cy="25" r="6" fill="#ffb277"/>
+    <path d="M56 44h18M56 56h18M56 68h18" stroke="#afc5ca" stroke-width="5"/>
+  </g>
+  <use href="#arrow" x="321" y="145"/><use href="#arrow" x="738" y="145"/>
+  <g fill="#b6d0dc" font-size="16"><text x="387" y="122">Readings</text><text x="805" y="122">Heat request</text></g>
+  <g fill="#f0f7f8" font-weight="700" font-size="25">
+    <text x="182" y="253">DHT22 + XIAO</text><text x="600" y="253">Home Assistant</text><text x="1018" y="253">XIAO + relay</text>
+  </g>
+  <g fill="#bad0db" font-size="19">
+    <text x="182" y="286">Temperature and humidity</text><text x="182" y="316">D2 · every 10 s</text>
+    <text x="600" y="286">Generic Thermostat</text><text x="600" y="316">90 °F room cutoff</text>
+    <text x="1018" y="286">D1 · active high</text><text x="1018" y="316">90 min continuous limit</text>
+  </g>
+</g>
+</svg>

@@ -44,6 +44,10 @@ Each real output-off transition ends the current timer. A later heat request sta
 
 ## Print the enclosures
 
+[Download all six STLs on Thingiverse](https://www.thingiverse.com/thing:7460301) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+For the pair shown above, print the **Wall-Sensor** and **Compact-Relay** bases and lids. If you’re using a half-size breadboard, choose **Breadboard-Relay** in place of **Compact-Relay**.
+
 | Compact controller | Wall sensor |
 | :---: | :---: |
 | [![Controller base with jumper clearance and tie rails](hardware/relay-compact/open.jpg)](hardware/relay-compact/) | [![Wall sensor with separate vented chambers](hardware/room-wall/xiao_dht22_wall_preview.png)](hardware/room-wall/) |
